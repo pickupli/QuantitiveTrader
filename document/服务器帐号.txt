@@ -1,0 +1,95 @@
+﻿
+oracle云 账号密码: pickup.lee@gmail.com YanYan@q1w2e3
+
+
+root@115.238.86.74      pickup2016
+candy@115.238.86.188    dingding2016
+root@180.168.83.82      Cisco@123
+
+
+MySql:账号
+
+	root@115.28.52.97       lijian@123!
+                forum_dev :thirdreal&1993!@#
+修改用户密码
+ update user set password=password('lijian@123!') where user='root';
+ flush privileges;
+
+ SVN 服务器
+     mkdir -p /var/svn/svnrepos
+	 svnadmin create /var/svn/svnrepos
+	 
+	 5、进入conf目录（该svn版本库配置文件）
+		authz文件是权限控制文件
+		passwd是帐号密码文件
+
+		svnserve.conf SVN服务配置文件
+
+		6、设置帐号密码
+		vi passwd
+
+		在[users]块中添加用户和密码，格式：帐号=密码，如dan=dan
+
+		7、设置权限
+
+		vi authz
+
+		在末尾添加如下代码：
+
+		[/]
+
+		dan=rw
+
+		w=r
+
+		意思是版本库的根目录dan对其有读写权限，w只有读权限。
+
+		8、修改svnserve.conf文件
+
+		vi svnserve.conf
+
+		打开下面的几个注释：
+
+		anon-access = read #匿名用户可读
+
+		auth-access = write #授权用户可写
+
+		password-db = passwd #使用哪个文件作为账号文件
+
+		authz-db = authz #使用哪个文件作为权限文件
+
+		realm = /var/svn/svnrepos # 认证空间名，版本库所在目录
+
+		9、启动svn版本库
+
+		svnserve -d -r /var/svn/svnrepos
+
+
+circle-test 服务器
+        47.96.92.104
+        root/Pickup&2018
+        远程链接密码: 921579
+gmail 邮件地址
+   jiyuan.circle@gmail.com /macaushanghai
+
+aws 账号
+jiyuan.circle@gmail.com  /MacauShanghai
+macaucircle/ Macau_Shanghai
+00853-62174152
+
+私钥密码macaushanghai
+
+域名 tianxiangcircle.com
+
+第三鼎盛论坛
+23.234.54.99 
+forumop  centos@2018#dser
+su 密码 dongchang2018
+nginx 配置 就在 etc/nginx 下面
+redis 安装文件在 /usr/local/etc 下面
+CNZZ 数据查询密码
+    https://passport.umeng.com/login?appId=cnzz
+    pickup_lee@hotmail.com/dongchang2018
+
+MSN 账号密码 pickup_lee@hotmail.com Yy307133
+GMAIL pickup.lee@gmail.com Yy810715	

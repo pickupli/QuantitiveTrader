@@ -1,0 +1,1 @@
+docker build  -f ./django-Dockerfile  -t filter_django:v1 ..

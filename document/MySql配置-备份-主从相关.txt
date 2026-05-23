@@ -1,0 +1,47 @@
+mysql 服务器 要调整selinux 参数才能打开端口
+
+
+连接数配置
+
+max_connections=1000
+wait_timeout = 300
+interactive_timeout = 500
+
+
+
+备份数据库命令 
+
+mysqldump -P22306 -uroot -p'ThirdReich2022!@#' third_reich_db |gzip > ./third_reich_db_22_11_6.gz &
+
+
+mysql -P22306 -u root -p'ThirdReich2022!@#' third_reich_db < ./third_reich_db_22_11_6 &
+
+
+update user set authentication_string='',host = '%' where user='root';
+update user set host='%' where user='root';
+flush privileges;
+
+alter user 'root'@'%' IDENTIFIED WITH mysql_native_password BY 'ThirdReich2022!@#';
+alter user root IDENTIFIED WITH mysql_native_password BY 'ThirdReich2022!@#';
+
+
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
+
+
+主机:
+	CREATE USER 'slaver'@'%' IDENTIFIED WITH mysql_native_password BY 'ThirdReich2022!@#';
+	GRANT REPLICATION SLAVE ON *.* TO 'slaver'@'%';
+
+
+	create user slaver@'10.0.0.*' identified with mysql_native_password  by 'ThirdReich2022!@#';
+
+
+
+change replication source to 
+	source_host = '138.2.126.89',
+	source_port = 22306,
+	source_user='slaver',
+	source_password='ThirdReich2022!@#',
+	source_log_file='ds-relay-db.000004',
+ 	SOURCE_LOG_POS=11012015
+

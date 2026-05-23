@@ -1,0 +1,13 @@
+
+# Copyright 2021 pickup
+# 使用官方的 Nginx 镜像作为基础镜像
+FROM nginx:latest
+
+# 将外部的 /root/webroot 目录挂载到容器中的 /usr/share/nginx/html
+VOLUME ["/usr/share/nginx/html"]
+# 暴露容器的 8008 端口
+EXPOSE 8008
+
+# 启动容器时运行的命令
+CMD ["nginx", "-g", "daemon off;"]
+#CMD ["/bin/bash","-n"]

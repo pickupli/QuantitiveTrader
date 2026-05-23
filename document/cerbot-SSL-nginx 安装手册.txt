@@ -1,0 +1,35 @@
+关闭 SELINUX
+
+sudo apt install certbot
+yum install certbot
+
+apt install python3-certbot-nginx
+yum install python3-certbot-nginx
+
+sudo certbot --nginx -d ds81center.co  //需要有现成的配置文件 在nginx的 conf目录中
+
+$ sudo certbot -d ds81center.co -d *.ds81center.co   --manual   --preferred-challenges dns --server https://acme-v02.api.letsencrypt.org/directory
+
+# certbot -d ds81center.co -d *.ds81center.co --manual --preferred-challenges dns --server https://acme-v02.api.letsencrypt.org/directory certonly
+
+proxy_set_header Host $http_host;
+proxy_set_header X-Real-IP $remote_addr;
+proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+proxy_set_header X-Forwarded-Proto $scheme;
+~
+
+
+yum install mysql-devel gcc
+
+pip install mysqlclient
+
+
+yum install libffi-devel
+注意:如果在系统中使用的python是自己下载并编译的python发行版,则需要在yum install libffi-devel之后重新编译自己当前使用的python发行版.以我自己的情况为例:
+
+# 定位到python所在路径
+cd /usr/local/Python-3.7.11/
+# 重新编译安装环境
+./configure --prefix=/usr/local/python3
+# 重新安装python
+make && make install

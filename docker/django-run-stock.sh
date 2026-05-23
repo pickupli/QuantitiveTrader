@@ -1,0 +1,1 @@
+docker run -itd -p 8001:8001 --restart=always  -v /home/ShareFilter/Pickup_Share_Filter/Stock_Filter_Django:/home/ShareFilter/Pickup_Share_Filter/Stock_Filter_Django -v /home/ShareFilter/static:/home/ShareFilter/static --name='stock_filter_django'  -e TZ='Asia/Shanghai' filter_django:v1

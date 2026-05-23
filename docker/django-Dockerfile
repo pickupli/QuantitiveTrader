@@ -1,0 +1,17 @@
+
+# Copyright 2025 pickup 执行时的路径需要 在外两层
+FROM python:3.10-slim
+MAINTAINER pickup
+WORKDIR /home/ShareFilter/Pickup_Share_Filter/Stock_Filter_Django
+COPY ../conf/requirements.txt /home/stock_filter/conf/
+RUN   apt-get update && \ 
+      apt-get upgrade -y && \ 
+	apt-get install -y git python3-dev python3-setuptools python3-pip  python3-tk && \ 
+	apt-get install -y libssl-dev   libcrypto++-dev&& \
+	apt-get install -y libssl-dev && \
+	apt-get install -y libcrypto++-dev  &&  \
+	apt-get install -y pkg-config default-libmysqlclient-dev  &&  \
+	pip install --upgrade pip && \
+	pip3 install -r /home/stock_filter/conf/requirements.txt
+EXPOSE 8001
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8001","--settings=Stock_Filter_Project.settings-docker"]

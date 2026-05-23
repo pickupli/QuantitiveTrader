@@ -1,0 +1,1 @@
+redis-server.exe "C:\Program Files\Redis\redis.windows.conf"

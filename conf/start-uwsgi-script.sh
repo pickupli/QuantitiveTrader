@@ -1,0 +1,1 @@
+ uwsgi /home/ThirdDSForum/conf/third-reich-uwsgi.ini

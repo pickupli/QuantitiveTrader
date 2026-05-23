@@ -1,0 +1,8 @@
+django
+django-guardian
+mysqlclient==2.2.0
+akshare
+threadpool
+pika
+apscheduler
+chinese_calendar
